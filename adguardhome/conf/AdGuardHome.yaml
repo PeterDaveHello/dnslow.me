@@ -1,7 +1,4 @@
 http:
-  pprof:
-    port: 6060
-    enabled: false
   doh:
     routes:
       - GET /dns-query
@@ -9,6 +6,9 @@ http:
       - GET /dns-query/{ClientID}
       - POST /dns-query/{ClientID}
     insecure_enabled: true
+  pprof:
+    port: 6060
+    enabled: false
   address: 0.0.0.0:3000
   session_ttl: 30d
 users:
@@ -20,69 +20,69 @@ http_proxy: ""
 language: en
 theme: dark
 dns:
+  edns_client_subnet:
+    custom_ip: ""
+    enabled: false
+    use_custom: false
+  pending_requests:
+    enabled: true
+  ipset_file: ""
+  upstream_dns_file: ""
+  upstream_mode: load_balance
   bind_hosts:
     - 0.0.0.0
-  port: 53
-  anonymize_client_ip: true
-  ratelimit: 1996
-  ratelimit_subnet_len_ipv4: 24
-  ratelimit_subnet_len_ipv6: 56
   ratelimit_whitelist: []
-  refuse_any: true
-  upstream_dns:
-    - dnslow.me-blocky
-  upstream_dns_file: ""
+  dns64_prefixes: []
+  private_networks: []
+  trusted_proxies:
+    - 172.16.0.0/12
+    - 127.0.0.0/8
+    - ::1/128
+  allowed_clients: []
+  blocked_hosts:
+    - version.bind
+    - id.server
+    - hostname.bind
+  bogus_nxdomain: []
   bootstrap_dns:
     - 127.0.0.11
     - 101.101.101.101
     - 8.26.56.26
     - 208.67.222.222
+  disallowed_clients: []
   fallback_dns:
     - https://9.9.9.10/dns-query
     - https://8.8.8.8/dns-query
-  upstream_mode: load_balance
-  fastest_timeout: 1s
-  allowed_clients: []
-  disallowed_clients: []
-  blocked_hosts:
-    - version.bind
-    - id.server
-    - hostname.bind
-  trusted_proxies:
-    - 172.16.0.0/12
-    - 127.0.0.0/8
-    - ::1/128
-  cache_enabled: true
-  cache_size: 4194304
-  cache_ttl_min: 30
-  cache_ttl_max: 864000
-  cache_optimistic: true
+  ipset: []
+  local_ptr_upstreams: []
+  upstream_dns:
+    - dnslow.me-blocky
   cache_optimistic_answer_ttl: 30s
   cache_optimistic_max_age: 12h
-  bogus_nxdomain: []
-  aaaa_disabled: false
-  enable_dnssec: true
-  edns_client_subnet:
-    custom_ip: ""
-    enabled: false
-    use_custom: false
-  max_goroutines: 300
-  handle_ddr: true
-  ipset: []
-  ipset_file: ""
-  bootstrap_prefer_ipv6: false
+  fastest_timeout: 1s
   upstream_timeout: 10s
-  private_networks: []
-  use_private_ptr_resolvers: false
-  local_ptr_upstreams: []
-  use_dns64: false
-  dns64_prefixes: []
-  serve_http3: false
-  use_http3_upstreams: false
-  serve_plain_dns: true
+  max_goroutines: 300
+  ratelimit_subnet_len_ipv4: 24
+  ratelimit_subnet_len_ipv6: 56
+  cache_ttl_max: 864000
+  cache_ttl_min: 30
+  cache_size: 4194304
+  ratelimit: 1996
+  port: 53
+  aaaa_disabled: false
+  anonymize_client_ip: true
+  bootstrap_prefer_ipv6: false
+  cache_enabled: true
+  cache_optimistic: true
+  enable_dnssec: true
+  handle_ddr: true
   hostsfile_enabled: true
-  pending_requests:
-    enabled: true
+  refuse_any: true
+  serve_http3: false
+  serve_plain_dns: true
+  use_dns64: false
+  use_http3_upstreams: false
+  use_private_ptr_resolvers: false
 tls:
   enabled: true
   server_name: dnslow.me
@@ -103,8 +103,8 @@ querylog:
   interval: 6h
   size_memory: 1000
   enabled: true
-  ignored_enabled: false
   file_enabled: true
+  ignored_enabled: false
 statistics:
   dir_path: ""
   ignored: []
@@ -391,22 +391,22 @@ whitelist_filters:
     id: 1663857605
 user_rules: []
 dhcp:
-  enabled: false
-  interface_name: ""
-  local_domain_name: lan
   dhcpv4:
     gateway_ip: ""
-    subnet_mask: ""
     range_start: ""
     range_end: ""
-    lease_duration: 86400
-    icmp_timeout_msec: 1000
+    subnet_mask: ""
     options: []
+    icmp_timeout_msec: 1000
+    lease_duration: 86400
   dhcpv6:
     range_start: ""
     lease_duration: 86400
     ra_slaac_only: false
     ra_allow_slaac: false
+  interface_name: ""
+  local_domain_name: lan
+  enabled: false
 filtering:
   blocking_ipv4: ""
   blocking_ipv6: ""
@@ -430,6 +430,7 @@ filtering:
   rewrites: []
   safe_fs_patterns:
     - /opt/adguardhome/work/data/userfilters/*
+  max_http_size: 256MB
   safebrowsing_cache_size: 1048576
   safesearch_cache_size: 1048576
   parental_cache_size: 1048576
@@ -451,14 +452,15 @@ clients:
   persistent: []
 log:
   file: ""
+  max_age: 3
   max_backups: 0
   max_size: 100
-  max_age: 3
   compress: false
+  enabled: true
   local_time: false
   verbose: false
 os:
   group: ""
   user: ""
   rlimit_nofile: 0
-schema_version: 34
+schema_version: 35
