@@ -444,11 +444,11 @@ filtering:
   protection_enabled: true
 clients:
   runtime_sources:
-    whois: true
     arp: true
-    rdns: true
     dhcp: true
     hosts: true
+    rdns: true
+    whois: true
   persistent: []
 log:
   file: ""
