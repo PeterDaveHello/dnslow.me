@@ -2,7 +2,7 @@
 
 services:
   adguardhome:
-    image: adguard/adguardhome:v1.0.2
+    image: adguard/adguardhome:v1.0.3
     container_name: dnslow.me-adguardhome
     restart: unless-stopped
     healthcheck:
